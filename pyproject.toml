@@ -158,7 +158,19 @@ test = "hatch test -- {args}"
 test_man = "hatch test -- {args} -s -vv"
 check_types = "mypy -p edgy {args}"
 
+
+[tool.hatch.envs.hatch-check-code]
+# disables custom ruff rules, required to align with pre-commit
+config-path = "none"
+dependencies = ["ruff==0.16.2"]
+
+[tool.hatch.envs.hatch-check-fmt]
+# disables custom ruff rules, required to align with pre-commit
+config-path = "none"
+dependencies = ["ruff==0.16.2"]
+
 [tool.hatch.envs.hatch-static-analysis]
+# This environment is only used for hatch fmt
 # disables custom ruff rules, required to align with pre-commit
 config-path = "none"
 dependencies = ["ruff==0.16.2"]
