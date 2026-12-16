@@ -30,36 +30,6 @@ async def create_test_database():
             await models.drop_all()
 
 
-async def test_model_values():
-    edgy.run_sync(
-        User.query.create(name="John", language="PT", description="A simple description")
-    )
-    edgy.run_sync(
-        User.query.create(name="Jane", language="EN", description="Another simple description")
-    )
-
-    users = edgy.run_sync(User.query.values_list())
-
-    assert len(users) == 2
-
-    assert users == [
-        (1, "John", "PT", "A simple description"),
-        (2, "Jane", "EN", "Another simple description"),
-    ]
-
-
-async def test_model_values_only_with_only():
-    edgy.run_sync(User.query.create(name="John", language="PT"))
-    edgy.run_sync(
-        User.query.create(name="Jane", language="EN", description="Another simple description")
-    )
-
-    users = edgy.run_sync(User.query.only("name", "language").values_list())
-    assert len(users) == 2
-
-    assert users == [(1, "John", "PT"), (2, "Jane", "EN")]
-
-
 async def test_model_values_list_fields():
     edgy.run_sync(User.query.create(name="John", language="PT"))
     edgy.run_sync(
@@ -104,42 +74,6 @@ async def test_raise_exception_on_flatten_non_field():
 
     with pytest.raises(QuerySetError):
         edgy.run_sync(User.query.values_list("age", flat=True))
-
-
-async def test_model_values_exclude_fields():
-    edgy.run_sync(User.query.create(name="John", language="PT"))
-    edgy.run_sync(
-        User.query.create(name="Jane", language="EN", description="Another simple description")
-    )
-
-    users = edgy.run_sync(User.query.values_list(exclude=["name", "id"]))
-    assert len(users) == 2
-
-    assert users == [("PT", None), ("EN", "Another simple description")]
-
-
-async def test_model_values_exclude_and_include_fields():
-    edgy.run_sync(User.query.create(name="John", language="PT"))
-    edgy.run_sync(
-        User.query.create(name="Jane", language="EN", description="Another simple description")
-    )
-
-    users = edgy.run_sync(User.query.values_list(["id"], exclude=["name"]))
-    assert len(users) == 2
-
-    assert users == [(1,), (2,)]
-
-
-async def test_model_values_exclude_none():
-    edgy.run_sync(User.query.create(name="John", language="PT"))
-    edgy.run_sync(
-        User.query.create(name="Jane", language="EN", description="Another simple description")
-    )
-
-    users = edgy.run_sync(User.query.values_list(exclude_none=True))
-    assert len(users) == 2
-
-    assert users == [(1, "John", "PT"), (2, "Jane", "EN", "Another simple description")]
 
 
 async def test_model_only_with_filter():

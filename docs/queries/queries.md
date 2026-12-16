@@ -873,12 +873,6 @@ users == [
     ("John",),
 ]
 
-# Exclude some values
-users = await User.query.values_list(exclude=["id"])
-users == [
-    ("John", "foo@bar.com"),
-]
-
 # Flattened
 users = await User.query.values_list("email", flat=True)
 users == [
@@ -891,8 +885,6 @@ The `values_list()` can also be combined with `filter`, `only`, `exclude` as per
 **Parameters**:
 
 * **fields** - Fields of values to return.
-* **exclude** - Fields to exclude from the return.
-* **exclude_none** - Boolean flag indicating if the fields with `None` should be excluded.
 * **flat** - Boolean flag indicating the results should be flattened.
 
 !!! Warning
