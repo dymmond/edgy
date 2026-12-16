@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 from unittest.mock import call
 from uuid import uuid4
@@ -123,14 +123,14 @@ async def test_save_file_create(create_test_database):
     stats = os.stat(model.file_field.storage.path(name))
     # the floats must be the same, so no need to add an epsilon
     assert model.file_field.storage.get_accessed_time(name) == datetime.fromtimestamp(
-        stats.st_atime, tz=timezone.utc
+        stats.st_atime, tz=UTC
     )
     assert model.file_field.storage.get_modified_time(name) == datetime.fromtimestamp(
-        stats.st_mtime, tz=timezone.utc
+        stats.st_mtime, tz=UTC
     )
     if hasattr(stats, "st_birthtime"):
         assert model.file_field.storage.get_created_time(name) == datetime.fromtimestamp(
-            stats.st_birthtime, tz=timezone.utc
+            stats.st_birthtime, tz=UTC
         )
     assert os.path.exists(path)
     assert model.file_field.storage.exists(model.file_field.name)

@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-import sys
 from collections.abc import Awaitable, Callable, Sequence
-from typing import TYPE_CHECKING, Any, ClassVar, cast
+from typing import TYPE_CHECKING, Any, ClassVar, Self, cast
 
 import sqlalchemy
 from pydantic import ConfigDict, model_validator
@@ -10,11 +9,6 @@ from pydantic.dataclasses import dataclass
 
 from edgy.conf import settings
 from edgy.core.utils.concurrency import run_concurrently
-
-if sys.version_info >= (3, 11):  # pragma: no cover
-    from typing import Self
-else:  # pragma: no cover
-    from typing_extensions import Self
 
 if TYPE_CHECKING:
     from edgy.core.db.models.types import BaseModelType
