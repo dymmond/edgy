@@ -120,7 +120,7 @@ dependencies = [
 [tool.hatch.envs.default.scripts]
 clean_pyc = "find . -type f -name \"*.pyc\" -delete"
 clean_pycache = "find . -type d -name \"*__pycache__*\" -delete"
-lint = "hatch fmt {args}; hatch run test:check_types"
+lint = "hatch check fmt; hatch check code; hatch run test:check_types"
 
 
 [tool.hatch.envs.docs]
