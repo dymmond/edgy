@@ -745,7 +745,8 @@ class QuerySet(BaseQuerySet[EdgyModel, EdgyEmbedTarget], Generic[EdgyModel, Edgy
 
     async def values(
         self,
-        fields: Sequence[str] | str | None = None,
+        fields: Sequence[str] | set[str] | str | None = None,
+        *,
         exclude: Sequence[str] | set[str] | None = None,
         exclude_none: bool = False,
     ) -> list[dict]:
@@ -754,13 +755,15 @@ class QuerySet(BaseQuerySet[EdgyModel, EdgyEmbedTarget], Generic[EdgyModel, Edgy
         rather than model instances.
 
         Args:
-            fields: A sequence of field names to include in the resulting dictionaries.
-                    If `None`, all model fields are included.
-            exclude: A sequence of field names to exclude from the resulting dictionaries.
-            exclude_none: If `True`, fields with a value of `None` are omitted from the dictionaries.
+            fields (Sequence[str] | set[str] | str | None):
+                Fields to include in the result. Can be a sequence or set of strings,
+                a single string, or None for all.
+            exclude (Sequence[str] | set[str]):
+                Fields to exclude from the result. Can be a sequence or set of strings.
+            exclude_none (bool): If `True`, fields with a value of `None` are omitted from the dictionaries.
 
         Returns:
-            A list of dictionaries representing the selected data rows.
+            list[dict]: A list of dictionaries representing the selected data rows.
 
         Raises:
             QuerySetError: If the `fields` argument is not a suitable sequence.
@@ -769,8 +772,10 @@ class QuerySet(BaseQuerySet[EdgyModel, EdgyEmbedTarget], Generic[EdgyModel, Edgy
         if isinstance(fields, str):
             fields = [fields]
 
-        if fields is not None and not isinstance(fields, Iterable):
-            raise QuerySetError(detail="Fields must be a suitable sequence of strings or unset.")
+        if fields is not None and not len(fields):
+            raise QuerySetError(
+                detail="Fields must be a suitable sequence of strings (length >= 1) or unset."
+            )
 
         rows = cast("list[BaseModelType]", await self)
         if fields:
@@ -783,19 +788,16 @@ class QuerySet(BaseQuerySet[EdgyModel, EdgyEmbedTarget], Generic[EdgyModel, Edgy
 
     async def values_list(
         self,
-        fields: Sequence[str] | str | None = None,
-        exclude: Sequence[str] | set[str] | None = None,
-        exclude_none: bool = False,
+        fields: Sequence[str] | str,
+        *,
         flat: bool = False,
-    ) -> list[Any]:
+    ) -> list[tuple[Any, ...] | Any]:
         """
         Executes the query and returns the results as a list of tuples or, if `flat=True`,
         a flat list of values for a single field.
 
         Args:
             fields: A sequence of field names to include. Must contain exactly one field if `flat=True`.
-            exclude: A sequence of field names to exclude.
-            exclude_none: If `True`, fields with a value of `None` are omitted during dictionary creation.
             flat: If `True` and only one field is selected, returns a list of values instead of tuples/dictionaries.
 
         Returns:
@@ -806,15 +808,22 @@ class QuerySet(BaseQuerySet[EdgyModel, EdgyEmbedTarget], Generic[EdgyModel, Edgy
         """
         if isinstance(fields, str):
             fields = [fields]
+        if not fields:
+            raise QuerySetError(
+                detail="Fields must be a suitable sequence of strings (length >= 1)."
+            )
+        if flat and len(fields) != 1:
+            raise QuerySetError(detail="`flat=True` but more than one field specified.") from None
+
         rows = await self.values(
             fields=fields,
-            exclude=exclude,
-            exclude_none=exclude_none,
+            exclude_none=False,
         )
         if not rows:
             return []
         if not flat:
-            return [tuple(row.values()) for row in rows]
+            # otherwise it can become unordered
+            return [row[field] for field in fields for row in rows]
         else:
             try:
                 return [row[fields[0]] for row in rows]

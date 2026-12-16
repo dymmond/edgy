@@ -5,10 +5,18 @@
 ### Changed
 
 - Bump dependency to python >= 3.11.
+- Remove broken parameters for `values_list` (`exclude_none` and `exclude`) and enforce `fields` parameter.
+  Otherwise we get surprising and unordered results.
+- Enforce `fields` parameter for `QuerySet.values_list`.
+- Throw error when `QuerySet.values_list` is called with `flat=True` and more than one field.
+- Throw error when `QuerySet.values` and `QuerySet.values_list` is called with an empty fields sequence.
+- Make `flat` keyword-only (`QuerySet.values_list`).
+- Make `exclude`, `exclude_none` keyword-only (`QuerySet.values`).
 
 ### Fixed
 
 - Misleading error when table couldn't be built and accessing `pkcolumns`.
+- Fix unordered results in `values_list`.
 
 ## 0.37.0
 

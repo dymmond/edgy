@@ -30,30 +30,6 @@ async def create_test_database():
             await models.drop_all()
 
 
-async def test_model_values():
-    await User.query.create(name="John", language="PT", description="A simple description")
-    await User.query.create(name="Jane", language="EN", description="Another simple description")
-
-    users = await User.query.values_list()
-
-    assert len(users) == 2
-
-    assert users == [
-        (1, "John", "PT", "A simple description"),
-        (2, "Jane", "EN", "Another simple description"),
-    ]
-
-
-async def test_model_values_only_with_only():
-    await User.query.create(name="John", language="PT")
-    await User.query.create(name="Jane", language="EN", description="Another simple description")
-
-    users = await User.query.only("name", "language").values_list()
-    assert len(users) == 2
-
-    assert users == [(1, "John", "PT"), (2, "Jane", "EN")]
-
-
 async def test_model_values_list_fields():
     await User.query.create(name="John", language="PT")
     await User.query.create(name="Jane", language="EN", description="Another simple description")

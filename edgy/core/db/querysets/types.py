@@ -866,32 +866,50 @@ class QuerySetType(ABC, Generic[EdgyModel, EdgyEmbedTarget]):
     async def values(
         self,
         fields: Sequence[str] | str | None = None,
+        *,
         exclude: Sequence[str] | set[str] | None = None,
         exclude_none: bool = False,
-    ) -> list[Any]:
+    ) -> list[dict]:
         """
         Abstract method to return a list of dictionaries, where each dictionary represents
         an object and contains only the specified fields.
 
         Args:
-            fields (Sequence[str] | str | None): Fields to include in the result. Can be
-                                                 a sequence of strings, a single string, or None for all.
-            exclude (Sequence[str] | set[str]): Fields to exclude from the result.
+            fields (Sequence[str] | set[str] | str | None):
+                Fields to include in the result. Can be a sequence or set of strings,
+                a single string, or None for all.
+            exclude (Sequence[str] | set[str]):
+                Fields to exclude from the result. Can be a sequence or set of strings.
             exclude_none (bool): If True, excludes fields with None values from the result.
 
         Returns:
-            list[Any]: A list of dictionaries representing the selected values.
+            list[dict]: A list of dictionaries representing the selected values.
         """
         ...
+
+    @overload
+    async def values_list(
+        self,
+        fields: Sequence[str] | str,
+        *,
+        flat: Literal[True] = True,
+    ) -> list[Any]: ...
+
+    @overload
+    async def values_list(
+        self,
+        fields: Sequence[str] | str,
+        *,
+        flat: Literal[False] = False,
+    ) -> list[tuple[Any, ...]]: ...
 
     @abstractmethod
     async def values_list(
         self,
-        fields: Sequence[str] | str | None = None,
-        exclude: Sequence[str] | set[str] | None = None,
-        exclude_none: bool = False,
+        fields: Sequence[str] | str,
+        *,
         flat: bool = False,
-    ) -> list[Any]:
+    ) -> list[tuple[Any, ...] | Any]:
         """
         Abstract method to return a list of tuples, where each tuple contains
         the values of the specified fields.
@@ -899,13 +917,11 @@ class QuerySetType(ABC, Generic[EdgyModel, EdgyEmbedTarget]):
         Args:
             fields (Sequence[str] | str | None): Fields to include in the result. Can be
                                                  a sequence of strings, a single string, or None for all.
-            exclude (Sequence[str] | set[str]): Fields to exclude from the result.
-            exclude_none (bool): If True, excludes fields with None values from the result.
             flat (bool): If True and only one field is specified, returns a flat list
                          instead of a list of single-element tuples.
 
         Returns:
-            list[Any]: A list of tuples or a flat list representing the selected values.
+            list[tuple[Any, ...] | Any]: A list of tuples or a flat list representing the selected values.
         """
         ...
 
