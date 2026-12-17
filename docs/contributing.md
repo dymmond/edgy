@@ -77,7 +77,8 @@ $ hatch run prek install --force
 
 !!! Note
     `prek` is in most parts compatible with `pre-commit`. So a system `pre-commit` works too.
-    It has however better optimizations and a more active upstream while `pre-commit` has only one maintainer.
+    It has however better optimizations, is language agnostic and
+    has a more active upstream while `pre-commit` has only one maintainer.
 
 ### Run the tests
 
