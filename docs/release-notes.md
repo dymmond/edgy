@@ -5,6 +5,7 @@
 ### Changed
 
 - Bump dependency to python >= 3.11.
+- Switch to prek (alternative to pre-commit).
 
 ### Fixed
 
