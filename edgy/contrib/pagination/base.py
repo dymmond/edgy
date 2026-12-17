@@ -1,18 +1,12 @@
 from __future__ import annotations
 
-import sys
 from collections.abc import AsyncGenerator, Hashable, Iterable
-from typing import TYPE_CHECKING, Any, Generic, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Generic, Self, TypeVar, cast
 
 from pydantic import BaseModel
 
 if TYPE_CHECKING:
     from edgy.core.db.querysets import QuerySet
-
-if sys.version_info >= (3, 11):  # pragma: no cover
-    from typing import Self
-else:  # pragma: no cover
-    from typing_extensions import Self
 
 
 class BasePage(BaseModel):

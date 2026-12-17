@@ -1,4 +1,4 @@
-from enum import Enum
+from enum import StrEnum
 from warnings import warn
 
 warn(
@@ -9,7 +9,7 @@ warn(
 )
 
 
-class EnvironmentType(str, Enum):
+class EnvironmentType(StrEnum):
     """
     An enumeration representing different types of application environments.
 

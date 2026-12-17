@@ -1,6 +1,6 @@
 import contextlib
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from functools import cached_property
 from threading import Lock
 from typing import Any, BinaryIO, cast
@@ -83,7 +83,7 @@ class FileSystemStorage(Storage):
             # Check if the file exists on disk or if the name is already reserved.
             # A timeout for reservation could be added here if long-lived reservations are an issue.
             if not self.exists(name) and name not in self._name_dict:
-                self._name_dict[name] = datetime.now(timezone.utc)  # Record reservation time
+                self._name_dict[name] = datetime.now(UTC)  # Record reservation time
                 return True
         return False
 
@@ -401,7 +401,7 @@ class FileSystemStorage(Storage):
         Returns:
             datetime: The corresponding `datetime` object.
         """
-        return datetime.fromtimestamp(ts, tz=timezone.utc)
+        return datetime.fromtimestamp(ts, tz=UTC)
 
     def get_accessed_time(self, name: str) -> datetime:
         """

@@ -61,13 +61,24 @@ $ hatch env create docs
     This is the recommended way but if you still feel you want your own virtual environment and
     all the packages installed there, you can always run `scripts/install`.
 
-### Enable pre-commit
+### Enable prek (pre-commit)
 
-The project comes with a pre-commit (or prek) hook configuration. To enable it, just run inside the clone:
+The project comes with a prek (or pre-commit) hook configuration. To enable it, just run inside the clone:
 
 ```shell
-$ hatch run  pre-commit install
+$ hatch run prek install
 ```
+
+To update from `pre-commit` use:
+
+```shell
+$ hatch run prek install --force
+```
+
+!!! Note
+    `prek` is in most parts compatible with `pre-commit`. So a system `pre-commit` works too.
+    It has however better optimizations, is language agnostic and
+    has a more active upstream while `pre-commit` has only one maintainer.
 
 ### Run the tests
 
@@ -98,7 +109,7 @@ Pytest native arguments can be passed after passing `--`.
 To run the linting, use:
 
 ```shell
-$ hatch fmt
+$ hatch run lint
 ```
 
 #### Tests especially wanted

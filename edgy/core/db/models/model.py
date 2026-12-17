@@ -1,7 +1,6 @@
 from __future__ import annotations
 
-import sys
-from typing import Any, ClassVar, cast
+from typing import Any, ClassVar, Self, cast
 
 from pydantic import ConfigDict
 
@@ -15,11 +14,6 @@ from edgy.core.db.models.mixins.generics import DeclarativeMixin
 from edgy.core.db.models.mixins.reflection import ReflectedModelMixin
 from edgy.core.db.models.mixins.row import ModelRowMixin
 from edgy.core.utils.models import create_edgy_model, generify_model_fields
-
-if sys.version_info >= (3, 11):  # pragma: no cover
-    from typing import Self
-else:  # pragma: no cover
-    from typing_extensions import Self
 
 
 class Model(

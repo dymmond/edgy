@@ -1,7 +1,7 @@
-from enum import Enum
+from enum import StrEnum
 
 
-class ShellOption(str, Enum):
+class ShellOption(StrEnum):
     IPYTHON = "ipython"
     PTPYTHON = "ptpython"
     # PYTHON = "python"

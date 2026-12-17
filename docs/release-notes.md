@@ -1,6 +1,11 @@
 # Release Notes
 
-## 0.37.1
+## 0.38.0
+
+### Changed
+
+- Bump dependency to python >= 3.11.
+- Switch to prek (alternative to pre-commit).
 
 ### Fixed
 

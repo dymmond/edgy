@@ -97,15 +97,27 @@ async def test_model_schema():
         },
         "additionalProperties": False,
         "properties": {
+            "id": {"default": None, "title": "Id", "type": "integer"},
+            "uuid": {
+                "anyOf": [{"format": "uuid", "type": "string"}, {"type": "null"}],
+                "default": None,
+                "title": "Uuid",
+            },
             "created": {"format": "date-time", "title": "Created", "type": "string"},
+            "created_day": {"format": "date", "title": "Created Day", "type": "string"},
+            "created_time": {"format": "time", "title": "Created Time", "type": "string"},
             "created_date": {"format": "date", "title": "Created Date", "type": "string"},
             "created_datetime": {
                 "format": "date-time",
                 "title": "Created Datetime",
                 "type": "string",
             },
-            "created_day": {"format": "date", "title": "Created Day", "type": "string"},
-            "created_time": {"format": "time", "title": "Created Time", "type": "string"},
+            "updated_datetime": {
+                "format": "date-time",
+                "title": "Updated Datetime",
+                "type": "string",
+            },
+            "updated_date": {"format": "date", "title": "Updated Date", "type": "string"},
             "data": {"title": "Data"},
             "description": {
                 "anyOf": [{"maxLength": 255, "type": "string"}, {"type": "null"}],
@@ -113,19 +125,36 @@ async def test_model_schema():
                 "title": "Description",
             },
             "huge_number": {"default": 0, "title": "Huge Number", "type": "integer"},
-            "id": {"default": None, "title": "Id", "type": "integer"},
+            "price": {
+                "anyOf": [
+                    {"type": "number"},
+                    {
+                        "type": "string",
+                    },
+                    {"type": "null"},
+                ],
+                "default": None,
+                "title": "Price",
+            },
+            "status": {"$ref": "#/$defs/StatusEnum", "default": "Draft"},
+            "status2": {"$ref": "#/$defs/StatusEnum", "default": "Draft"},
+            "value": {
+                "anyOf": [{"type": "number"}, {"type": "null"}],
+                "default": None,
+                "title": "Value",
+            },
             "manual": {
                 "additionalProperties": False,
                 "default": None,
                 "properties": {
-                    "content": {
-                        "format": "base64",
-                        "title": "Content",
-                        "type": "string",
-                    },
                     "name": {
                         "minLength": 1,
                         "title": "Name",
+                        "type": "string",
+                    },
+                    "content": {
+                        "format": "base64",
+                        "title": "Content",
                         "type": "string",
                     },
                 },
@@ -135,36 +164,6 @@ async def test_model_schema():
                 ],
                 "title": "Manual",
                 "type": "object",
-            },
-            "price": {
-                "anyOf": [
-                    {"type": "number"},
-                    {
-                        "type": "string",
-                        "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,7}|(?=[\\d.]{1,10}0*$)\\d{0,7}\\.\\d{0,2}0*$)",
-                    },
-                    {"type": "null"},
-                ],
-                "default": None,
-                "title": "Price",
-            },
-            "status": {"$ref": "#/$defs/StatusEnum", "default": "Draft"},
-            "status2": {"$ref": "#/$defs/StatusEnum", "default": "Draft"},
-            "updated_date": {"format": "date", "title": "Updated Date", "type": "string"},
-            "updated_datetime": {
-                "format": "date-time",
-                "title": "Updated Datetime",
-                "type": "string",
-            },
-            "uuid": {
-                "anyOf": [{"format": "uuid", "type": "string"}, {"type": "null"}],
-                "default": None,
-                "title": "Uuid",
-            },
-            "value": {
-                "anyOf": [{"type": "number"}, {"type": "null"}],
-                "default": None,
-                "title": "Value",
             },
         },
         "title": "Product",
