@@ -1,21 +1,15 @@
 from __future__ import annotations
 
 import logging
-import sys
 import uuid
 from datetime import date
-from typing import Any, ClassVar, cast
+from typing import Any, ClassVar, Self, cast
 from uuid import UUID
 
 import edgy
 from edgy.core.db.models.model import Model
 from edgy.core.utils.db import check_db_connection
 from edgy.exceptions import ModelSchemaError, ObjectNotFound
-
-if sys.version_info >= (3, 11):  # pragma: no cover
-    from typing import Self
-else:  # pragma: no cover
-    from typing_extensions import Self
 
 logger = logging.getLogger(__name__)
 

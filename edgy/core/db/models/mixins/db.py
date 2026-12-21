@@ -3,12 +3,11 @@ from __future__ import annotations
 import contextlib
 import copy
 import inspect
-import sys
 import warnings
 from collections.abc import Awaitable, Callable, Collection, Sequence
 from functools import partial
 from itertools import chain
-from typing import TYPE_CHECKING, Any, ClassVar, Literal, cast
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, Self, cast
 
 import sqlalchemy
 from pydantic import BaseModel
@@ -39,11 +38,6 @@ from edgy.exceptions import (
     SkipOperation,
 )
 from edgy.types import Undefined
-
-if sys.version_info >= (3, 11):  # pragma: no cover
-    from typing import Self
-else:  # pragma: no cover
-    from typing_extensions import Self
 
 if TYPE_CHECKING:
     from databasez.core.transaction import Transaction

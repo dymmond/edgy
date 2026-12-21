@@ -1,10 +1,9 @@
 from __future__ import annotations
 
 import inspect
-import sys
 from collections.abc import Awaitable
 from functools import cached_property
-from typing import TYPE_CHECKING, Any, ClassVar, cast
+from typing import TYPE_CHECKING, Any, ClassVar, Self, cast
 
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.fields import FieldInfo
@@ -21,11 +20,6 @@ if TYPE_CHECKING:
     from edgy.core.db.models.metaclasses import MetaInfo
     from edgy.core.db.models.model import Model
 
-
-if sys.version_info >= (3, 11):  # pragma: no cover
-    from typing import Self
-else:  # pragma: no cover
-    from typing_extensions import Self
 
 # Fields to exclude when dumping the model to prevent infinite recursion or unwanted data.
 excludes_marshall: set = {"instance", "_instance", "context"}

@@ -7,7 +7,7 @@ name = "edgy"
 description = "🔥 The perfect ORM to work with complex databases 🔥"
 long_description = "🔥 The perfect ORM to work with complex databases 🔥"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dynamic = ['version']
 authors = [{ name = "Tiago Silva", email = "tiago.arasilva@gmail.com" }]
 classifiers = [
@@ -31,11 +31,11 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: BSD License",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
     "monkay>=0.5.0",
@@ -107,17 +107,21 @@ all = [
     "ptpython",
 ]
 
+
+[tool.hatch]
+requires-hatch = ">=1.18.0"
+
 [tool.hatch.envs.default]
 features = ["sqlite","admin","image","mime", "test"]
 dependencies = [
-    "pre-commit>=4.0.0,<5.0.0",
+    "prek",
     "mypy[faster-cache]>=1.19.1,<2.0",
 ]
 
 [tool.hatch.envs.default.scripts]
 clean_pyc = "find . -type f -name \"*.pyc\" -delete"
 clean_pycache = "find . -type d -name \"*__pycache__*\" -delete"
-lint = "hatch fmt {args}; hatch run test:check_types"
+lint = "hatch check fmt && hatch check code && hatch run test:check_types"
 
 
 [tool.hatch.envs.docs]
@@ -155,7 +159,19 @@ test = "hatch test -- {args}"
 test_man = "hatch test -- {args} -s -vv"
 check_types = "mypy -p edgy {args}"
 
+
+[tool.hatch.envs.hatch-check-code]
+# disables custom ruff rules, required to align with pre-commit
+config-path = "none"
+dependencies = ["ruff==0.16.2"]
+
+[tool.hatch.envs.hatch-check-fmt]
+# disables custom ruff rules, required to align with pre-commit
+config-path = "none"
+dependencies = ["ruff==0.16.2"]
+
 [tool.hatch.envs.hatch-static-analysis]
+# This environment is only used for hatch fmt
 # disables custom ruff rules, required to align with pre-commit
 config-path = "none"
 dependencies = ["ruff==0.16.2"]

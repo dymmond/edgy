@@ -34,7 +34,7 @@ from edgy.exceptions import FieldDefinitionError
 from edgy.types import Undefined
 
 
-class Choices(str, enum.Enum):
+class Choices(enum.StrEnum):
     ACTIVE = "active"
     INACTIVE = "inactive"
 
@@ -306,7 +306,7 @@ def test_can_create_uuid_field():
 
 
 def test_can_choice_field():
-    class StatusChoice(str, enum.Enum):
+    class StatusChoice(enum.StrEnum):
         ACTIVE = "active"
         INACTIVE = "inactive"
 
@@ -317,7 +317,7 @@ def test_can_choice_field():
 
 
 def test_can_char_choice_field():
-    class StatusChoice(str, enum.Enum):
+    class StatusChoice(enum.StrEnum):
         ACTIVE = "active"
         INACTIVE = "inactive"
 
